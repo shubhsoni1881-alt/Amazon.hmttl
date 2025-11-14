@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Amayzon Orders – Prank Page</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #e7f4f9;
+  }
+
+  /* Slide container */
+  .slide-container {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .slides {
+    display: flex;
+    width: 200%;
+    height: 100%;
+    transition: transform 0.5s ease;
+  }
+
+  .slide {
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  /* Top Bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    background: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+
+  .searchbox {
+    flex: 1;
+    margin-left: 12px;
+    background: #f1f1f1;
+    padding: 10px;
+    border-radius: 50px;
+    opacity: 0.95;
+  }
+
+  /* ORDER LIST PAGE */
+  .order-card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    animation: fadeIn 0.8s ease;
+  }
+
+  .order-img {
+    width: 75px;
+    margin-right: 14px;
+    filter: drop-shadow(0px 3px 5px rgba(0,0,0,0.2));
+  }
+
+  .order-title {
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  .order-status {
+    margin-top: 6px;
+    color: green;
+    font-weight: bold;
+  }
+
+  /* TRACKING PAGE */
+  .section {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    animation: fadeIn 1s ease;
+  }
+
+  .product-img {
+    width: 100px;
+    margin-top: 10px;
+    filter: drop-shadow(0px 4px 5px rgba(0,0,0,0.2));
+  }
+
+  .timeline {
+    margin-top: 20px;
+    border-left: 4px solid #0aa7b8;
+    padding-left: 16px;
+  }
+
+  .step { margin-bottom: 14px; font-size: 16px; }
+  .done { color: #007f72; font-weight: bold; }
+  .pending { opacity: 0.4; }
+
+  .progress-bar-container {
+    margin-top: 20px;
+    background: #cfeef2;
+    border-radius: 10px;
+    height: 10px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #0aa7b8;
+    animation: fillBar 2.5s forwards ease-out;
+  }
+
+  @keyframes fillBar { from { width: 0%; } to { width: 70%; } }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px);} to { opacity: 1; transform: translateY(0);} }
+
+  .footer-link { margin-top: 8px; color: #007ea3; cursor: pointer; }
+
+  .prank {
+    position: fixed; bottom: 5px; right: 5px;
+    font-size: 8px; opacity: 0.15; color: orange;
+  }
+</style>
+</head>
+<body>
+
+<div class="slide-container">
+  <div class="slides" id="slides">
+
+    <!-- SLIDE 1: ORDER LIST -->
+    <div class="slide">
+      <div class="topbar"><div class="searchbox">Search Amayzon</div></div>
+      <div class="order-card" onclick="nextSlide()">
+        <img src="https://img-prd-pim.poorvika.com/product/Apple-iPhone-17-Pro-Max-Cosmic-Orange-1tbB-front-back-right-view.png" class="order-img" />
+        <div>
+          <div class="order-title">iPhone 17 Pro Max – Cosmic Orange</div>
+          <div class="order-status">Arriving on 16 Nov</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: TRACKING PAGE -->
+    <div class="slide">
+      <div class="topbar"><div class="searchbox" onclick="prevSlide()" style="cursor:pointer;">← Back to orders</div></div>
+      <div class="section">
+        <h2>Arriving tomorrow by<br><b>10 PM</b></h2>
+        <img src="https://img-prd-pim.poorvika.com/product/Apple-iPhone-17-Pro-Max-Cosmic-Orange-1tbB-front-back-right-view.png" class="product-img" />
+
+        <div class="timeline">
+          <div class="step done">✔ Ordered on 8 November</div>
+          <div class="step done">✔ Shipped today • <span style="color:#0aa7b8;">See all updates</span></div>
+          <div class="step done">✔ Reached Indore on 14 November</div>
+          <div class="step pending">⬜ Out for delivery</div>
+          <div class="step pending">⬜ Arriving 16 November</div>
+        </div>
+
+        <div class="progress-bar-container"><div class="progress-bar"></div></div>
+
+        <div class="footer-link">Shipped with Amayzon</div>
+        <div class="footer-link">Update delivery instructions →</div>
+        <div class="footer-link">Cancel this delivery →</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function nextSlide() {
+  document.getElementById("slides").style.transform = "translateX(-50%)";
+}
+function prevSlide() {
+  document.getElementById('slides').style.transform = 'translateX(0%)';
+}
+</script>
+
+<div class="prank">sample / prank</div>
+
+</body>
+</html>
